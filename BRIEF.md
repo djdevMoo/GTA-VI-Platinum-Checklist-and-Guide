@@ -1,7 +1,8 @@
 # GTA VI Platinum — Research Brief
 
 **Compiled:** 28 Nov 2026 (game released 19 Nov 2026, PS5 / Xbox Series X|S)
-**Purpose:** source-of-truth for building the mobile platinum guide (`index.html`). Every fact below was taken from a published guide. Where sources disagree, both versions are recorded and the guide shows the safe option.
+**Purpose:** source-of-truth for building the mobile platinum guide (`index.html`).
+**Scope:** platinum only. The 100% checklist is included only because the Gold trophy *A Long Road* ("Attain 100% Completion") is required for the platinum. The guide shows the minimum for each item plus a "Skip it" list. Every fact below was taken from a published guide. Where sources disagree, both versions are recorded and the guide shows the safe option.
 
 ---
 

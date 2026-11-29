@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0a14">
-<meta name="description" content="Step-by-step GTA VI platinum trophy guide and tracker: all 55 trophies, chapter-by-chapter roadmap, 100% checklist and collectible trackers.">
+<meta name="description" content="Platinum-only GTA VI trophy guide and tracker: all 55 trophies, a chapter-by-chapter roadmap, the minimum for A Long Road and collectible trackers.">
 <title>GTA VI Platinum Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,6 +136,7 @@ ul.unlocks li em{font-style:normal;color:var(--muted)}
 .task:first-child{border-top:0}
 .task .t-main{font-size:14px;font-weight:600;line-height:1.35}
 .task .t-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.skipx{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,93,108,.12);color:var(--red);font-weight:800;font-size:13px}
 .task.done .t-main{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
 .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
 .tag.miss{background:rgba(255,93,108,.15);color:var(--red)}
@@ -162,6 +163,8 @@ ul.unlocks li em{font-style:normal;color:var(--muted)}
 .chip .c{opacity:.6;font-weight:600;margin-left:4px}
 .row-opts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--muted)}
 .row-opts .chips{flex:1;min-width:0}
+.row-opts .chip{padding:6px 9px}
+.row-opts .chips{gap:5px}
 .switch{flex:none;white-space:nowrap}
 .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
 .switch input{appearance:none;-webkit-appearance:none;width:36px;height:21px;border-radius:99px;background:var(--surface3);position:relative;cursor:pointer;margin:0;transition:background .2s}
@@ -314,7 +317,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
       <button class="theme-btn" id="themeBtn" type="button">☀ Light</button>
     </div>
     <h1>GTA&nbsp;VI<span>Road to Platinum</span></h1>
-    <p class="sub">A step-by-step route to <b>Vice Got a Price!</b>: all 55 trophies, a chapter-by-chapter plan, the 100% checklist and trackers for everything you need. Your progress saves on this device.</p>
+    <p class="sub">Only what <b>Vice Got a Price!</b> needs, nothing extra: all 55 trophies, a chapter-by-chapter plan, the bare minimum for A Long Road, and trackers. Your progress saves on this device.</p>
   </div>
   <svg class="sun" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -351,7 +354,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
       <div class="plat-desc">“Congratulations! You're a Leonida Legend.”</div>
       <div class="bars">
         <div class="bar-row"><span>Trophies</span><div class="bar"><i id="barT"></i></div><b id="numT">0/54</b></div>
-        <div class="bar-row"><span>100% list</span><div class="bar"><i id="barC"></i></div><b id="numC">0/35</b></div>
+        <div class="bar-row"><span>Long Road</span><div class="bar"><i id="barC"></i></div><b id="numC">0/35</b></div>
         <div class="bar-row"><span>Roadmap</span><div class="bar"><i id="barR"></i></div><b id="numR">0</b></div>
       </div>
     </div>
@@ -377,7 +380,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
   <!-- ================= ROADMAP ================= -->
   <section class="view" id="v-plan">
     <h2 class="sec">The <em>Roadmap</em></h2>
-    <p class="lead">Three phases, one playthrough. Follow the rules first, then work down the chapters. Tick things off as you go.</p>
+    <p class="lead">Three phases, one playthrough. Everything here counts toward the platinum. Follow the rules first, then work down the chapters, ticking things off as you go.</p>
 
     <div class="callout warn"><b class="t">* About “0 missable”</b>PowerPyx lists no missable trophies, and Push Square says “none known yet”. Two things are still worth doing on time to be safe: <b>Lucia's Chapter 1 meditation</b> and <b>Race Against Yago</b> (Chapter 3). Both are marked <span class="tag miss">Do on time</span> below.</div>
 
@@ -393,8 +396,8 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
 
     <h3 class="sub">Phase 2 · 100% completion</h3>
     <div class="phase">
-      <div class="phase-head"><div><div class="phase-n">Phase 2</div><h4>100% checklist + challenges</h4></div><span class="time">⏱ ~100 h</span></div>
-      <p>After the credits, the checklist appears under <b>Progress › Stats › 100% Completion</b>. Everything you did during the story already counts. Use the <a href="#completion" data-go="completion">100% tab</a> and the <a href="#lists" data-go="lists">trackers</a>.</p>
+      <div class="phase-head"><div><div class="phase-n">Phase 2</div><h4>A Long Road (the minimum)</h4></div><span class="time">⏱ ~100 h</span></div>
+      <p>A Long Road is required for the platinum, and it's the in-game 100% checklist. After the credits it appears under <b>Progress › Stats › 100% Completion</b>, and everything you did during the story already counts. Do only the minimum shown in the <a href="#completion" data-go="completion">Long Road tab</a>, using the <a href="#lists" data-go="lists">trackers</a>.</p>
     </div>
     <div class="card" id="phase2"></div>
 
@@ -415,7 +418,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
       <div class="chips" id="catChips"></div>
       <div class="row-opts">
         <div class="chips" id="stChips" style="padding:0"></div>
-        <label class="switch"><input type="checkbox" id="spoilers"> Show hidden</label>
+        <label class="switch"><input type="checkbox" id="spoilers"> Spoilers</label>
       </div>
     </div>
     <div id="trophyList"></div>
@@ -423,16 +426,18 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
 
   <!-- ================= 100% ================= -->
   <section class="view" id="v-completion">
-    <h2 class="sec"><em>100%</em> Checklist</h2>
-    <p class="lead">Needed for <b>A Long Road</b> (Gold), the hardest trophy. In game it's under <b>Touchpad › Progress › Stats › 100% Completion</b>, which only appears after the credits. Nothing on this list is missable.</p>
-    <div class="legend"><span><b>Pink</b> = you need all of them</span><span>Grey = you can skip some</span></div>
+    <h2 class="sec">A Long <em>Road</em></h2>
+    <p class="lead">The platinum requires this Gold trophy, and its only requirement is the in-game 100% checklist, so it can't be skipped. The good news: that checklist covers only about 60% of the game. Each row shows the <b>minimum</b> you need. Anything not listed here doesn't matter for the platinum. In game: <b>Touchpad › Progress › Stats › 100% Completion</b> (appears after the credits). Nothing on it is missable.</p>
+    <div class="callout info"><b class="t">Big number = what you need</b>Small number = how many exist. <b style="color:var(--pink)">Pink</b> means you need every one; grey means you can skip the rest.</div>
     <div id="completion"></div>
+    <h3 class="sub">Skip it: not needed for the platinum</h3>
+    <div class="card" id="skips"></div>
   </section>
 
   <!-- ================= LISTS ================= -->
   <section class="view" id="v-lists">
     <h2 class="sec">Trackers & <em>Locations</em></h2>
-    <p class="lead">Checklists for every multi-part trophy. Each one links to a guide with maps and screenshots.</p>
+    <p class="lead">A checklist for every multi-part platinum requirement. The counter shows progress toward what you <b>need</b>, not the total. Each list links to a guide with maps and screenshots.</p>
     <div id="lists"></div>
   </section>
 
@@ -466,7 +471,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
   <div class="in">
     <button data-tab="plan" type="button"><svg><use href="#i-route"/></svg>Roadmap</button>
     <button data-tab="trophies" type="button"><svg><use href="#i-trophy"/></svg>Trophies</button>
-    <button data-tab="completion" type="button"><svg><use href="#i-pct"/></svg>100%</button>
+    <button data-tab="completion" type="button"><svg><use href="#i-pct"/></svg>Long Road</button>
     <button data-tab="lists" type="button"><svg><use href="#i-list"/></svg>Trackers</button>
     <button data-tab="info" type="button"><svg><use href="#i-info"/></svg>Info</button>
   </div>
@@ -552,7 +557,7 @@ const TROPHIES = [
 {id:"hi-jacked",name:"Hi-Jacked",tier:"B",cat:"story",hidden:true,desc:"Complete VCIA Takedown.",when:"Chapter 4",est:"Automatic",
  how:["<b>VCIA Takedown (Start the Airport Heist)</b>, the airport heist finale in Chapter 4."],links:[L.ppWalk]},
 {id:"snow-storm",name:"Snow Storm",tier:"B",cat:"story",hidden:true,desc:"Complete Operation Savage Glory.",when:"Chapter 5",est:"Automatic",
- how:["Story mission <b>Operation Savage Glory</b> in Chapter 5. It also unlocks two garages (NE 15th Street, Pegassi Residences)."],links:[L.ppWalk]},
+ how:["Story mission <b>Operation Savage Glory</b> in Chapter 5."],links:[L.ppWalk]},
 
 /* ---------- SIDE QUESTS ---------- */
 {id:"baited-my-tackle",name:"Baited My Tackle",tier:"B",cat:"side",desc:"Beat Cal in a fishing challenge.",when:"Ch 1 · after Feng Shui",est:"15–30 min",
@@ -573,7 +578,7 @@ const TROPHIES = [
  tips:["Kirk's Skunk Ape and Mr. Mangrove missions are <b>night only</b>.","Missions you can miss don't count toward trophies. Anything not marked missable is still available after the story."],links:[L.ppSF,L.ppTrophy]},
 {id:"supply-demand",name:"Supply & Demand",tier:"B",cat:"side",hidden:true,desc:"Complete the final mission for Randy.",when:"Ch 3 · after Clonin' Keys",est:"2–4 h",
  how:["Chapter 3 <b>Clonin' Keys, Makin' Gs (Steal the Zorrusso for Randy)</b> gives you the <b>Key Cloner</b> and starts Randy's questline.","<b>Randy's Wish List</b>: 16 high-end cars to steal and deliver to his garage (Map › Robberies › Randy's Wish List). Scan cars with WAiNK to see if they're on the list. Better condition pays more.","Then <b>Dale Mamba</b> (Declasse Mamba GT) → <b>Mansion Thrax</b> (Truffade Thrax) → <b>Delivery Day</b> (Meet Randy). The trophy pops on the last one."],
- tips:["Wish List cars pay about $35,000+ in perfect condition, which covers most of the $200,000 Vehicles Fenced for 100%.","Afterwards Randy gives you the Tempesta and the Domestic Timbers garage."],links:[L.ppTrophy,L.psRandy]},
+ tips:["Wish List cars pay about $35,000+ in perfect condition, which covers most of the $200,000 Vehicles Fenced for 100%."],links:[L.ppTrophy,L.psRandy]},
 {id:"spin-on-this",name:"Spin On This!",tier:"B",cat:"side",hidden:true,desc:"Complete the final mission for Tyrone.",when:"Ch 3 · Jason only",est:"1–2 h",
  how:["After Chapter 3 <b>Here, Kitty Kitty (Speak with Tyrone)</b>, purple markers show <b>Synthetic Labs</b> around Vice City (Take Out Kitty Litter).","Destroy enough labs and Tyrone gives you <b>Spin On This (Shut Down the Labs)</b>. Finish it for the trophy."],
  tips:["Jason only. Each lab also counts as an Optional Task for 100%."],loc:"Synthetic labs across Vice City",links:[L.ppTrophy,L.psKitty]},
@@ -623,7 +628,7 @@ const TROPHIES = [
 {id:"goodtime-state",name:"The Goodtime State",tier:"B",cat:"col",desc:"Explore all of Leonida.",when:"Free roam",est:"1–2 h",
  how:["Clear all the fog off the map.","Fastest: get a plane and fly over every black, fogged area."],links:[L.ppTrophy,L.ppMap]},
 {id:"a-long-road",name:"A Long Road",tier:"G",cat:"col",desc:"Attain 100% Completion.",when:"Post-story",est:"~100 h after story",
- how:["Complete all 35 items on the in-game 100% checklist. Use the <b>100% tab</b>.","Nothing is missable, and many items only need part of the total (for example 15 of 18 card sets, or 300 of 397 stunts)."],
+ how:["Complete all 35 items on the in-game 100% checklist. It's required for the platinum. Use the <b>Long Road tab</b>, which shows the minimum for each item.","Nothing is missable, and many items only need part of the total (for example 15 of 18 card sets, or 300 of 397 stunts). The checklist is only about 60% of the game."],
  tips:["Do optional missions as they come up. You need 100, and there are 200–300+."],links:[L.pp100,L.ps100]},
 
 /* ---------- CRIME ---------- */
@@ -741,7 +746,7 @@ const CHAPTERS = [
    ["c3-end","Manual save at the end of Chapter 3",""]]},
  {n:"4",title:"Chapter 4",meta:"Vice City · Ocean Beach",
   pops:["vice-city-baby","family-matters","dwnfall","hi-jacked","top-of-the-world"],
-  unlocks:["<b>That's Where The Money Is…</b> (optional) → bank vaults <em>(Maximum Withdrawal, A Classic Blitz Play)</em>","Pilot Pete strand <em>(Jason)</em>","Shayna's call <em>(missable, doesn't count for anything)</em>"],
+  unlocks:["<b>That's Where The Money Is…</b> (optional) → bank vaults <em>(Maximum Withdrawal, A Classic Blitz Play)</em>","Pilot Pete strand <em>(Jason)</em>"],
   tasks:[
    ["c4-save","Manual save at the start of Chapter 4",""],
    ["c4-money","That's Where The Money Is… (Wait at the Cafe)","Unlocks the vaults. Also pops Hot Together if you don't have it"],
@@ -751,14 +756,14 @@ const CHAPTERS = [
    ["c4-end","Manual save after Starting From Zero",""]]},
  {n:"5",title:"Chapter 5",meta:"Finale",
   pops:["snow-storm","know-when-to-get-off"],
-  unlocks:["<b>Operation Savage Glory</b> → NE 15th Street & Pegassi Residences garages","<b>The End of the Road</b> → free roam, 100% checklist, cheats"],
+  unlocks:["<b>The End of the Road</b> → free roam and the 100% checklist (A Long Road)"],
   tasks:[
    ["c5-save","Manual save at the start of Chapter 5",""],
    ["c5-final","Fresh save before The End of the Road","The game warns you about a point of no return"],
    ["c5-done","Finish the story","You Gotta Know When to Get Off (Gold)"]]},
 ];
 const PHASE2 = [
- ["p2-open","Open the 100% checklist","Touchpad › Progress › Stats › 100% Completion"],
+ ["p2-open","Open the 100% checklist and compare it with the Long Road tab","Touchpad › Progress › Stats › 100% Completion"],
  ["p2-rob","Robberies: gang ops, banks, payday loans, smash 'n' grabs, vaults","Pest Control, Maximum Withdrawal, Dime on the Dollar"],
  ["p2-act","Activities: ranges, drones, races, stunts","The Shootist, Top Fun, Earn Cash, Cunning Stunts"],
  ["p2-col","Collectibles: cards, WAiNK, meditations, flamingos, underwater","Don't Touch My Deck, You WAiNKer!, Positive Mental Attitude"],
@@ -891,6 +896,20 @@ const SOURCES = [
  ["GameSpew — Full trophy list","Cross-check of names & descriptions","https://www.gamespew.com/2026/11/heres-the-full-trophy-achievement-list-for-grand-theft-auto-vi/"],
 ];
 
+const SKIPS = [
+ ["Missable story side-jobs","Get Shirley's Rum, Steal the Scooter (Ch 1) and Shayna's call (Ch 4) give no trophy and aren't on the checklist."],
+ ["Extra side questlines","Only the 10 counting Strangers & Freaks strands (you need 8) plus the trophy questlines matter: Andy, Kenton, Billy, Randy, Tyrone, Bret, Cal. Yasmani's is needed only up to <i>That's Where The Money Is…</i> for the vaults. Eddie Acosta's party gives nothing."],
+ ["10 of the 80 challenges","You need 70. Skip whichever 10 you find hardest. Basketball Pro (all 100 hoops) is a natural skip because the checklist only needs 90."],
+ ["3 of the 18 card sets","You need 15. Skip three of the 36-card sets."],
+ ["Partial collectibles","97 stunts · 2 Kenton dive sites · 8 WAiNK scans · 4 magazines/books · 25 Cocaine Flamingos (and you never have to pick up their cocaine) · 9 styles · 10 basketball hoops"],
+ ["Partial activities","10 unique races · 3 race challenges · 41 stick-ups · 1 smash 'n' grab · 2 pool opponents · 1 mini-golf course · both big golf courses"],
+ ["Finishing video games","The checklist only needs you to <b>start</b> all 4. Finish just one, for Stick Fiddler."],
+ ["Par on the 3rd drone race","At each site the 3rd race only has to be finished."],
+ ["Discovery overkill","The 280 Standout vehicles, 77 base models, 16 weapons and 155 animals beyond what's required."],
+ ["Ultimate Edition & reward extras","The Illegal Goods Store gang operation (Ultimate Edition only), story/reward garages, the 1010 murals garage. Only the 8 purchasable garages count."],
+ ["Mission medals & replays","Missions have no medals and there's no replay, so one clean story run is enough."],
+ ["Money beyond the targets","Fence and spend only to the listed amounts. The $1.5M Nest Egg challenge is optional."],
+];
 /* =========================================================
    STATE
    ========================================================= */
@@ -969,7 +988,7 @@ function renderChips(){
   const counts={all:TROPHIES.length};TROPHIES.forEach(t=>counts[t.cat]=(counts[t.cat]||0)+1);
   const cats=[["all","All"],...Object.entries(CATS).filter(([k])=>k!=="plat").map(([k,v])=>[k,v.label])];
   $("#catChips").innerHTML=cats.map(([k,l])=>`<button class="chip ${fCat===k?"on":""}" data-cat="${k}" type="button">${l}<span class="c">${counts[k]||0}</span></button>`).join("");
-  const sts=[["all","All"],["todo","To do"],["done","Done"],["G","Big ones"]];
+  const sts=[["all","All"],["todo","To do"],["done","Done"],["G","Gold/Silver"]];
   $("#stChips").innerHTML=sts.map(([k,l])=>`<button class="chip ${fSt===k?"on":""}" data-st="${k}" type="button">${l}</button>`).join("");
 }
 function renderTrophies(){
@@ -995,6 +1014,7 @@ function renderCompletion(){
      const parts=cnt.split("/");
      return `<div class="req ${all?"all":""} ${isOn(id)?"done":""}" data-row="${id}">${cb(id,"cb",name)}<div><div class="r-name">${esc(name)}</div><div class="r-tip">${tip}</div></div><div class="r-cnt">${esc(parts[0])}${parts[1]?`<small>of ${esc(parts[1])}</small>`:`<small>needed</small>`}</div></div>`}).join("")}
    </div>`).join("")+`<div class="links">${linkBtns([L.pp100,L.ps100,L.ppDb])}</div>`;
+  $("#skips").innerHTML=SKIPS.map(x=>`<div class="task"><span class="skipx" aria-hidden="true">✕</span><div><div class="t-main">${x[0]}</div><div class="t-sub">${x[1]}</div></div></div>`).join("");
 }
 
 /* =========================================================
@@ -1110,7 +1130,7 @@ function refreshProgress(){
   // chapter counts
   CHAPTERS.forEach((c,i)=>{const el=$(`[data-chapcount="${i}"]`);if(el){const d=c.tasks.filter(t=>isOn(t[0])).length;el.textContent=`${d}/${c.tasks.length} done`}});
   // tracker counts
-  $$("[data-cnt]").forEach(el=>{const ids=el.dataset.ids.split(",");const d=ids.filter(isOn).length;const need=+el.dataset.need;el.textContent=`${d}/${ids.length}`;el.classList.toggle("full",d>=need)});
+  $$("[data-cnt]").forEach(el=>{const ids=el.dataset.ids.split(",");const d=ids.filter(isOn).length;const need=+el.dataset.need;el.textContent=`${Math.min(d,need)}/${need}`;el.title=`${d} of ${ids.length} ticked`;el.classList.toggle("full",d>=need)});
   if(tDone===tIds.length&&!refreshProgress._celebrated){refreshProgress._celebrated=true;toast("🏆 Vice Got a Price! Platinum unlocked")}
 }
 
