@@ -92,6 +92,12 @@ Re-checked PowerPyx (still dated 18 Nov), Push Square's trophy guide (30 Nov) an
 - Some cards and books inside story locations become unreachable (e.g. Victor Maravilla's card after Ch 2). Not needed thanks to the 15/18 and 30/34 allowances.
 - Reported, unfixed (WeHunt): Store n' Bolt can go on sale late (Little Boxes). The Strangers & Freaks, On the Spot and Master of None counters can lag.
 
+**Collectible locations (added 9 Dec)**
+- New *Collectible locations* section in Trackers: 1,441 items in 12 categories, each with a checkbox, area, county and a one-line spot description, plus search and a "hide ticked" toggle. Finishing all cards in a set ticks that set in Card Sets.
+- Source: PowerPyx's per-collectible pages (one page per card set), cross-checked against Push Square where it has a page. Descriptions are shortened to the first sentence (safe codes kept), and every section links the source page for maps and screenshots.
+- Counts match the 100% checklist totals: cards 480/480, flamingos 125/125, magazines 27 + 7 Book Swaps, underwater 33/33, Kenton 7/7, hoops 100/100, stunts 397/397 (130 jumps, 202 Under the Bridges, 40 Knife Flights, 25 base jumps), pool 7, mini golf 3, video games 4, playlist posters 5, race challenges 13, Smash 'n' Grabs 35, Payday Loans 7, Bret's decks 15.
+- Gaps: PowerPyx lists 93 of 108 WAiNK scans and 29 of 34 luxury watches so far. Underwater discoveries, stunts, magazine styles and watches are names plus county only: their exact spots are map pins, so the guide links the maps. No Flusher tags and Kitty Litter Labs are links only. Push Square's collectible pages were incomplete (e.g. 15 hoops, 19 magazines), so they weren't used as the main source.
+
 **Not adopted**
 - WeHunt's fallback UFO method (a ritual at the Capri warehouse on Tortoise Lake) was only in a summarised part of the page and is flagged there as unconfirmed.
 - LFCarry (booster-service page) claims that a cheat code permanently disables trophies on a save, and that the meditation is missable. Neither is corroborated, so the guide keeps PowerPyx's rule: cheats disable trophies and saving, so never cheat on your main save.

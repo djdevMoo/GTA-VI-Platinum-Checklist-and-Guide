@@ -14,13 +14,14 @@ Set both up on **claude.ai in a browser** (phone browser works, desktop is easie
 
 ## Option A: Claude Project
 
-1. Download these 3 files (open each on GitHub, then tap **Download raw file**):
+1. Download these 4 files (open each on GitHub, then tap **Download raw file**):
    - [`project/instructions.md`](project/instructions.md)
    - [`project/guide-data.md`](project/guide-data.md)
+   - [`project/locations.md`](project/locations.md) (every collectible location)
    - [`project/brief.md`](project/brief.md)
 2. On claude.ai open **Projects › Create project**. Call it *GTA VI Platinum*.
 3. **Instructions:** paste in everything from `instructions.md`.
-4. **Files / Project knowledge:** upload `guide-data.md` and `brief.md`.
+4. **Files / Project knowledge:** upload `guide-data.md`, `locations.md` and `brief.md`.
 5. Start a chat in the project. Make sure **Web search** is on in the chat's tools menu so Claude can look things up.
 
 ## Option B: Claude Skill
@@ -38,6 +39,8 @@ If you use Claude Code signed in with the same claude.ai account, skills you upl
 - "I'm starting Chapter 3. What should I do before moving on?"
 - "How do I get Ten Pin?"
 - "Where are the meditation spots in Lummox County?"
+- "Where's the Chico Bonez card?"
+- "I'm in Key Lento. What collectibles are around here?"
 - "Did any patch change The Shootist?"
 - "Here's my backup code: `…` What's left for the platinum?" (guide › Info › Copy backup code)
 
@@ -51,4 +54,4 @@ Claude can't see your ticks unless you paste the backup code or tell it what you
 node claude/build.mjs
 ```
 
-That rewrites `project/guide-data.md`, `project/brief.md`, the skill's `references/` and `gta6-platinum.zip`. Then re-upload `guide-data.md` to the Project, or the zip to the Skill. Both also try to fetch the [latest `guide-data.md` from GitHub](https://raw.githubusercontent.com/djdevMoo/GTA-VI-Platinum-Checklist-and-Guide/main/claude/project/guide-data.md) when they can, so small updates reach them without a re-upload.
+That rewrites `project/guide-data.md`, `project/locations.md`, `project/brief.md`, the skill's `references/` and `gta6-platinum.zip`. Then re-upload the changed `.md` files to the Project, or the zip to the Skill. Both also try to fetch the [latest `guide-data.md` from GitHub](https://raw.githubusercontent.com/djdevMoo/GTA-VI-Platinum-Checklist-and-Guide/main/claude/project/guide-data.md) when they can, so small updates reach them without a re-upload.
