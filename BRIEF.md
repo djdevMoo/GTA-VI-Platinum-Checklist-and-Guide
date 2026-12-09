@@ -1,6 +1,6 @@
 # GTA VI Platinum — Research Brief
 
-**Compiled:** 28 Nov 2026 (game released 19 Nov 2026, PS5 / Xbox Series X|S)
+**Compiled:** 28 Nov 2026 (game released 19 Nov 2026, PS5 / Xbox Series X|S) · **Updated:** 9 Dec 2026 (see §8)
 **Purpose:** source-of-truth for building the mobile platinum guide (`index.html`).
 **Scope:** platinum only. The 100% checklist is included only because the Gold trophy *A Long Road* ("Attain 100% Completion") is required for the platinum. The guide shows the minimum for each item plus a "Skip it" list. Every fact below was taken from a published guide. Where sources disagree, both versions are recorded and the guide shows the safe option.
 
@@ -14,7 +14,7 @@
 | Trophies | **55** — 1 Platinum, 2 Gold, 6 Silver, 46 Bronze (27 visible / 28 hidden) | Fextralife, Insider Gaming, GameSpew, PowerPyx |
 | Online trophies | 0 | PowerPyx, Push Square |
 | Difficulty | 4/10 | PowerPyx, Push Square |
-| Time | ~200 h (PowerPyx) · 250+ h (Push Square) | — |
+| Time | ~200 h (PowerPyx; Push Square now also 200 h, was 250+; WeHunt ~196 h, 180–220) | — |
 | Playthroughs | 1 (free roam continues after credits; **no mission replay**, no NG+) | PowerPyx, Push Square |
 | Difficulty settings | None — nothing to worry about | PowerPyx |
 | Missable trophies | **0** per PowerPyx; Push Square "none known yet". Two soft risks (see §5) | PowerPyx, Push Square |
@@ -63,4 +63,35 @@ I did not copy third-party screenshots or maps into the guide: they're copyright
 - Fextralife GTA 6 Wiki — Trophy and Achievement Guide — https://gta6.wiki.fextralife.com/Trophy_and_Achievement_Guide
 - Insider Gaming — Complete GTA 6 Trophy List (hidden flags) — https://insider-gaming.com/complete-gta-6-trophy-list-how-to-get-all-trophies-achievements/
 - GameSpew — Full trophy/achievement list — https://www.gamespew.com/2026/11/heres-the-full-trophy-achievement-list-for-grand-theft-auto-vi/
+- WeHunt — Grand Theft Auto VI Trophy Guide & Platinum Roadmap (verified 3 Dec 2026) — https://wehunt.gg/guides/grand-theft-auto-vi-cookiemonster33-npwr21085_00-9918eb49
+- Vice — GTA 6 update 1.003.001 patch notes and money-glitch removal (8 Dec 2026) — https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/
+- Coverage of update 1.003.000 (30 Nov 2026): OpenCritic, MP1st, Windows Report
 - Blocked from automated reading: TrueTrophies, TrueAchievements, XboxAchievements, Fandom, GamesRadar, PC Gamer, KeenGamer.
+
+---
+
+## 8. Update log: 9 Dec 2026
+
+Re-checked PowerPyx (still dated 18 Nov), Push Square's trophy guide (30 Nov) and 100% checklist, WeHunt's trophy guide (verified 3 Dec), and patch coverage (Vice, 8 Dec).
+
+**Patches**
+- **1.003.000 · 30 Nov** (TU 930.087.001): 100+ fixes. Trophy-relevant items: stunt jumps not registering, Progress menu entries not updating, alarm/CCTV destruction not counting (Sneakthief), reappearing range targets (The Shootist), JoySystem console games (Stick Fiddler), optional missions getting stuck, and Alvan West's strand stalling when started in Ch 3. WeHunt advises turning the console fully off and on after updating.
+- **1.003.001 · 8 Dec**: fixed Fully Catered (duplicate mission and crash on completion), Power Play softlock (photos/whiteboard), The Cartel Heist explosive bags vanishing after death, improved autosave reliability, and removed the stash-bag money duplication glitch. No trophy changes.
+- No trophy is confirmed glitched. A forum "every trophy after Ch 4" glitch was a modded save being sold.
+
+**Disagreements resolved or changed**
+- §5.1 Chapter 1 meditation: **resolved**. Push Square now also says it isn't required, and WeHunt says a make-up session comes in Ch 2. The guide keeps it as "do on time" but no longer calls it a risk.
+- §5.2 Race Against Yago: **mostly resolved**. WeHunt reports that players who missed it still got Yago's final mission and the strand counted, and Push Square says timed missions don't count toward trophies.
+- §5.4 UFO: still two methods. WeHunt describes the same car-and-clothes-trail scene (Kelly County, Ch 2+, after 2 AM).
+- §5.5 Single-source trophies: Ten Pin, Personal Best (Strength Level 4 = max, both characters) and Bad Luck, I Guess are now corroborated by Push Square and/or WeHunt. Only Actions Speak Louder remains single-source.
+- §4 Race Challenge golds: 10 of 13 confirmed by WeHunt and other guides. There are only 13 race challenges, so Push Square's 30 is an error.
+- §5.6 Time: now ~200 h across guides. Difficulty: Push Square says 5/10, the others 4/10.
+
+**New tips added**
+- Chapter 1 cash is wiped at the mission Tourist Trap (WeHunt). Shop spending before then still counts toward Treat Yo Self.
+- Some cards and books inside story locations become unreachable (e.g. Victor Maravilla's card after Ch 2). Not needed thanks to the 15/18 and 30/34 allowances.
+- Reported, unfixed (WeHunt): Store n' Bolt can go on sale late (Little Boxes). The Strangers & Freaks, On the Spot and Master of None counters can lag.
+
+**Not adopted**
+- WeHunt's fallback UFO method (a ritual at the Capri warehouse on Tortoise Lake) was only in a summarised part of the page and is flagged there as unconfirmed.
+- LFCarry (booster-service page) claims that a cheat code permanently disables trophies on a save, and that the meditation is missable. Neither is corroborated, so the guide keeps PowerPyx's rule: cheats disable trophies and saving, so never cheat on your main save.
