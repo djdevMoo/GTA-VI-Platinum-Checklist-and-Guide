@@ -25,7 +25,7 @@ const end = html.indexOf('const KEY="gta6-plat-v1"');
 if (start < 0 || end < 0) throw new Error("Could not find the data block in index.html");
 const names = ["L","TIER","CATS","TROPHIES","RULES","CHAPTERS","PHASE2","PHASE3","COMPLETION","SKIPS",
   "MEDITATION","STRANDS","GARAGES","GANGS","VAULTS","SMALLBANKS","RANGES","DRONES","RACES","CARDS",
-  "CHALLENGES","CONTROLS","PATCHES","CONFLICTS","SOURCES"];
+  "CHALLENGES","LOCS","CONTROLS","PATCHES","CONFLICTS","SOURCES"];
 const D = vm.runInNewContext(html.slice(start, end) + `;({${names.join(",")}})`, {});
 
 const stats = [...html.matchAll(/<div class="stat"><b>([^<]+)<\/b><span>([^<]+)<\/span><\/div>/g)].map(m => `${m[1]} ${m[2].replace("*", "")}`);
@@ -137,6 +137,11 @@ Object.entries(D.CHALLENGES).forEach(([cat, arr]) => {
   w(`**${cat}**`, ...arr.map((c, i) => `- \`ch-${cat}-${i}\` ${md(c[0])} — ${md(c[1])}`), ``);
 });
 
+const RAWLOC = RAW.replace("guide-data.md", "locations.md");
+w(`## Collectible locations`, ``,
+  `The exact location of every collectible below is in **locations.md** (latest copy: ${RAWLOC}). Search it by item name, area or county.`, ``,
+  ...D.LOCS.map(c => `- **${c.t}** — ${c.sub}; need ${c.need}; ${c.g.reduce((a, g) => a + g[3].length, 0)} listed (${c.g.map(g => g[0]).join(", ")})`), ``,
+  `Not listed item by item: No Flusher tags and Kitty Litter Labs (links only), Base Model Vehicles, weapons and animals (WAiNK/binocular discoveries anywhere).`, ``);
 w(`## Controls (PS5)`, ``, ...D.CONTROLS.map(c => `- ${c[0]}: ${c[1]}`), ``,
   `## Patches & known issues`, ``, ...D.PATCHES.map(p => `- **${md(p[0])}**: ${md(p[1])}`), ``,
   `## Where sources disagree`, ``, ...D.CONFLICTS.map(c => `- **${md(c[0])}**: ${md(c[1])}`), ``,
@@ -147,9 +152,25 @@ w(`## Controls (PS5)`, ``, ...D.CONTROLS.map(c => `- ${c[0]}: ${c[1]}`), ``,
   `- Roadmap tasks: \`c1-…\` to \`c5-…\`, \`p2-…\`, \`p3-…\`.`,
   `- 100% checklist rows: \`hc-<group>-<row>\`.`,
   `- Trackers: \`med-N(-j|-l)\`, \`sf-N\`, \`gar-N\`, \`gang-G-O\`, \`vault-N\`, \`bank-N\`, \`rng-R-C\`, \`drone-N\`, \`race-N\`, \`card-N\`, \`ch-<Category>-N\`.`,
-  `- The guide also stores \`gta6-plat-v1-theme\` / \`-spoil\` separately; those aren't in the code.`, ``);
+  `- Collectible locations: \`loc-<category>-<group>-<item>\` — every one is listed in locations.md.`,
+  `- The guide also stores \`gta6-plat-v1-theme\` / \`-spoil\` / \`-hide\` separately; those aren't in the code.`, ``);
 
 const guideData = out.join("\n").replace(/\n{3,}/g, "\n\n");
+
+// ---- collectible locations (separate file: it's big) -------------------------------
+const lo = [`# GTA VI collectible locations`, ``,
+  `Generated from the guide's \`index.html\` by \`claude/build.mjs\`. Guide version: **${updated}**. Locations are condensed from PowerPyx and Push Square; each section links the full guide with maps and screenshots.`,
+  `Format: \`id\` **Name** — area, county — where exactly. "need" is the 100% checklist (or trophy) minimum. IDs match the user's backup code.`, ``];
+let nLoc = 0;
+D.LOCS.forEach(c => {
+  lo.push(`## ${c.t} (${c.sub}; need ${c.need})`, ``, md(c.note), ``, `Sources: ${links(c.src)}`, ``);
+  c.g.forEach((g, gi) => {
+    lo.push(`### ${g[0]} (${g[3].length} listed${g[1] ? `, need ${g[1]}` : ""})${g[2] ? ` — [map](${g[2]})` : ""}`, ``);
+    g[3].forEach((it, i) => { nLoc++; lo.push(`- \`loc-${c.k}-${gi}-${i}\` **${it[0]}**${it[1] ? ` — ${it[1]}` : ""}${it[2] ? ` — ${it[2]}` : ""}`); });
+    lo.push(``);
+  });
+});
+const locData = lo.join("\n").replace(/\n{3,}/g, "\n\n");
 
 // ---- write files -----------------------------------------------------------------
 const skillDir = path.join(here, "gta6-platinum");
@@ -157,6 +178,7 @@ const targets = [path.join(skillDir, "references"), path.join(here, "project")];
 for (const dir of targets) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "guide-data.md"), guideData);
+  fs.writeFileSync(path.join(dir, "locations.md"), locData);
   fs.writeFileSync(path.join(dir, "brief.md"), brief);
 }
 const zip = path.join(here, "gta6-platinum.zip");
@@ -172,3 +194,4 @@ try {
   console.log("zip not found: zip the claude/gta6-platinum folder yourself to upload it.");
 }
 console.log(`guide-data.md: ${guideData.length.toLocaleString()} chars, ${D.TROPHIES.length} trophies, version ${updated}`);
+console.log(`locations.md: ${locData.length.toLocaleString()} chars, ${nLoc} locations`);

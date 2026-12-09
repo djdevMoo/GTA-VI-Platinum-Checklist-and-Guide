@@ -765,7 +765,7 @@ In game: Touchpad › Progress › Stats › 100% Completion (appears after the 
 - `hc-1-5` **Meditations**: 15 of 18 — Do every spot with both characters
 - `hc-1-6` **Cocaine Flamingos**: 100 of 125 — Pink with a black-and-white beak. Shoot the body
 - `hc-1-7` **Unique Playlists**: 2 of 2 ★ — Scan the posters
-- `hc-1-8` **Discovered Styles**: 70 of 79 — 45 magazine tattoos (WAiNK) + 34 luxury watches
+- `hc-1-8` **Discovered Styles**: 70 of 79 — 45 magazine styles (hair, beards, tattoos: WAiNK scan) + 34 luxury watches
 - `hc-1-9` **Unique Races won**: 30 of 40 — 6 venues
 - `hc-1-10` **Race Challenge golds**: 10 of 13 — Pick the 10 easiest
 - `hc-1-11` **Shooting Range golds**: 42 of 42 ★ — Griffin 18 + Rodgers Ranch 24
@@ -1029,6 +1029,25 @@ Small banks (drawer + safe):
 - `ch-Vehicle-8` Rally Winner — Win at Thrillbilly, Gellhorn & Boone in one day
 - `ch-Vehicle-9` Train Jump — Jump a motorcycle 75 ft+ onto a moving train, twice in 20 min
 
+## Collectible locations
+
+The exact location of every collectible below is in **locations.md** (latest copy: https://raw.githubusercontent.com/djdevMoo/GTA-VI-Platinum-Checklist-and-Guide/main/claude/project/locations.md). Search it by item name, area or county.
+
+- **Collectible cards** — Don't Touch My Deck · 480 cards in 18 sets; need 372; 480 listed (Backyard Wrestling, Delights Dancers, Vice City Flamingos, Vice City Narcos, Vice City Manatees, Liberty City Swingers, Liberty City Penetrators, Liberty City Wrath, Los Santos Corkers, Los Santos Panic, Los Santos Pounders, America's Next Top Hooker, Vice City Club De Fútbol, Jack of Hearts Dancers, Nine1Nine Dancers, The Legends of Ratface, Right Wing: America's Hero, Ed Comics Universe)
+- **Cocaine Flamingos** — 100% checklist · 100 of 125; need 100; 125 listed (Mariana County, Vice-Dale County, Kelly County, Leonard County, Lummox County)
+- **Magazines, books & comics** — 100% checklist · 30 of 34; need 30; 34 listed (Magazines, books & comics, Book Swaps)
+- **Underwater discoveries** — 100% checklist · all 33; need 33; 33 listed (Mariana County, Kelly County, Vice-Dale County, Leonard County)
+- **Kenton's dive sites** — 100% checklist · 5 of 7 sets; need 5; 7 listed (Kenton's dive sites)
+- **WAiNK scans** — 100% checklist · 100 of 108; need 100; 93 listed (Landmarks, Curiosities, Sculptures, Peewees Billboards)
+- **Discovered styles** — 100% checklist · 70 of 79; need 70; 74 listed (Jason's magazine styles (scan with WAiNK), Lucia's magazine styles (scan with WAiNK), Magazine tattoos (scan with WAiNK), Luxury watches (pick up))
+- **Basketball hoops** — 100% checklist · 90 of 100; need 90; 100 listed (Mariana County, Vice-Dale County, Leonard County, Kelly County, Lummox County)
+- **Stunts** — 100% checklist · 300 of 397; need 300; 397 listed (Stunt Jumps, Under the Bridges (plane or helicopter), Knife Flights, Base Jumps)
+- **Activities** — 100% checklist · mini golf, pool, games, playlists, race challenges; need 26; 32 listed (Mini golf · finish 2 of 3, Pool opponents · beat 5 of 7, Video games · start all 4, Playlist posters · scan all 5 (2 playlists), Race Challenges · gold on 10 of 13)
+- **Smash 'n' Grabs & Payday Loans** — 100% checklist · 34 of 35 + all 7; need 41; 42 listed (Smash 'n' Grabs · 34 of 35, Payday Loans · all 7)
+- **Bret's Target Decks** — 100% checklist · all 15 (Jason only); need 15; 24 listed (Target Decks · all 15, Snapmatic animals · clues (one gives Fair Game))
+
+Not listed item by item: No Flusher tags and Kitty Litter Labs (links only), Base Model Vehicles, weapons and animals (WAiNK/binocular discoveries anywhere).
+
 ## Controls (PS5)
 
 - WAiNK scan (vehicles, landmarks, tattoos): Hold ↑ then R1
@@ -1074,4 +1093,5 @@ In the guide, Info › Copy backup code gives a Base64 string. Decoded (Base64 �
 - Roadmap tasks: `c1-…` to `c5-…`, `p2-…`, `p3-…`.
 - 100% checklist rows: `hc-<group>-<row>`.
 - Trackers: `med-N(-j|-l)`, `sf-N`, `gar-N`, `gang-G-O`, `vault-N`, `bank-N`, `rng-R-C`, `drone-N`, `race-N`, `card-N`, `ch-<Category>-N`.
-- The guide also stores `gta6-plat-v1-theme` / `-spoil` separately; those aren't in the code.
+- Collectible locations: `loc-<category>-<group>-<item>` — every one is listed in locations.md.
+- The guide also stores `gta6-plat-v1-theme` / `-spoil` / `-hide` separately; those aren't in the code.

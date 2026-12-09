@@ -42,6 +42,7 @@ It's **platinum-only**. Every trophy, task and tracker in it is something the pl
 | 🏆 **All 55 trophies** | Step-by-step instructions, locations, rough time estimates, warnings and links to maps. You can search and filter, and **hidden trophies stay blurred** until you tap them |
 | 📋 **A Long Road** | The 35 checklist requirements, each showing **what you need vs. how many exist**, plus a **Skip it** list |
 | ✅ **Trackers** | Meditation spots (separate boxes for Jason and Lucia), the 10 Strangers & Freaks strands that count, 8 garages, 39 gang operations, 22 bank jobs, 12 shooting-range courses, 14 drone sites, race venues, 18 card sets, all 80 challenges |
+| 📍 **Collectible locations** | **1,441 locations** you can tick off and search: all 480 cards, 125 cocaine flamingos, magazines and Book Swaps, 100 hoops, WAiNK scans, styles and watches, 397 stunts, Kenton dive sites, Bret's decks, pool, mini golf, playlists and more. Each shows area, county and the exact spot, with a link to the map |
 | ⚠️ **Honest notes** | Where guides disagree, both versions are shown. Trophies whose method comes from only one guide are labelled |
 | 🩹 **Patch notes** | What the 30 Nov and 8 Dec updates fixed for trophies, plus known issues still being reported |
 | 📱 **Phone-first** | Dark synthwave theme with a light mode. Progress saves on your device, and you can move it with a backup code |
