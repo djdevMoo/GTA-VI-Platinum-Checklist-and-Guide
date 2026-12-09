@@ -363,7 +363,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
   <div class="stats">
     <div class="stat"><b>55</b><span>Trophies</span></div>
     <div class="stat"><b>4/10</b><span>Difficulty</span></div>
-    <div class="stat"><b>200–250</b><span>Hours</span></div>
+    <div class="stat"><b>~200</b><span>Hours</span></div>
     <div class="stat"><b>1</b><span>Run</span></div>
     <div class="stat"><b>0</b><span>Missable*</span></div>
     <div class="stat"><b>0</b><span>Online</span></div>
@@ -382,7 +382,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
     <h2 class="sec">The <em>Roadmap</em></h2>
     <p class="lead">Three phases, one playthrough. Everything here counts toward the platinum. Follow the rules first, then work down the chapters, ticking things off as you go.</p>
 
-    <div class="callout warn"><b class="t">* About “0 missable”</b>PowerPyx lists no missable trophies, and Push Square says “none known yet”. Two things are still worth doing on time to be safe: <b>Lucia's Chapter 1 meditation</b> and <b>Race Against Yago</b> (Chapter 3). Both are marked <span class="tag miss">Do on time</span> below.</div>
+    <div class="callout warn"><b class="t">* About “0 missable”</b>PowerPyx, Push Square and WeHunt all list no missable trophies. Two things disappear if you wait, so do them when they show up anyway: <b>Lucia's Chapter 1 meditation</b> (if you miss it, a make-up session comes in Chapter 2) and <b>Race Against Yago</b> (Chapter 3; players who missed it still finished Yago's strand). Both are marked <span class="tag miss">Do on time</span> below.</div>
 
     <h3 class="sub">Golden rules</h3>
     <div class="rules" id="rules"></div>
@@ -447,6 +447,9 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
     <h3 class="sub">Controls you'll use constantly</h3>
     <div class="card" id="controls"></div>
 
+    <h3 class="sub">Patches & known issues</h3>
+    <div id="patches"></div>
+
     <h3 class="sub">Where sources disagree</h3>
     <div id="conflicts"></div>
 
@@ -463,7 +466,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
 
     <h3 class="sub">Sources</h3>
     <div class="card" id="sources"></div>
-    <p class="foot">Compiled 28 Nov 2026, nine days after launch (19 Nov 2026). Guides are still being updated, so check the linked pages if something doesn't match your game. Time estimates per trophy are rough estimates based on what each one requires. Unofficial fan guide, not affiliated with Rockstar Games.</p>
+    <p class="foot">Compiled 28 Nov 2026, nine days after launch (19 Nov 2026). Updated 9 Dec 2026 for patch 1.003.001. Guides are still being updated, so check the linked pages if something doesn't match your game. Time estimates per trophy are rough estimates based on what each one requires. Unofficial fan guide, not affiliated with Rockstar Games.</p>
   </section>
 </div>
 
@@ -484,6 +487,7 @@ nav.tabs button.on::after{content:"";width:18px;height:3px;border-radius:3px;bac
    ========================================================= */
 const PP = "https://www.powerpyx.com/";
 const PS = "https://www.pushsquare.com/guides/";
+const WH = "https://wehunt.gg/guides/grand-theft-auto-vi-cookiemonster33-npwr21085_00-9918eb49";
 const L = {
   ppTrophy:   ["PowerPyx trophy guide", PP+"gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"],
   ppWalk:     ["PowerPyx walkthrough", PP+"gta-6-full-walkthrough-all-missions/"],
@@ -520,6 +524,7 @@ const L = {
   psMags:     ["Magazines, books & comics", PS+"gta-6-magazines-books-and-comics-locations"],
   psHoops:    ["Basketball hoop locations", PS+"gta-6-basketball-hoop-locations"],
   psBret:     ["Push Square Bret decks", PS+"gta-6-brets-hunting-target-deck-locations"],
+  whTrophy:   ["WeHunt trophy guide", WH],
 };
 const CATS = {
   story:{label:"Story",icon:"c-story"}, side:{label:"Side quests",icon:"c-side"}, act:{label:"Activities",icon:"c-act"},
@@ -529,7 +534,7 @@ const TIER = {P:["Platinum","var(--t-plat)"],G:["Gold","var(--t-gold)"],S:["Silv
 
 /* conf: "multi" = corroborated / clear-cut, "single" = only one guide has a method yet, "conflict" = guides disagree */
 const TROPHIES = [
-{id:"vice-got-a-price",name:"Vice Got a Price!",tier:"P",cat:"plat",desc:"Congratulations! You're a Leonida Legend.",when:"Last trophy",est:"200–250 h total",
+{id:"vice-got-a-price",name:"Vice Got a Price!",tier:"P",cat:"plat",desc:"Congratulations! You're a Leonida Legend.",when:"Last trophy",est:"~200 h total",
  how:["Earn every other trophy in GTA VI single player. No multiplayer or DLC trophies are involved."],links:[L.ppTrophy,L.psTrophy]},
 
 /* ---------- STORY ---------- */
@@ -549,7 +554,8 @@ const TROPHIES = [
 {id:"trust",name:"Trust",tier:"B",cat:"story",hidden:true,desc:"Complete Breakfast Run.",when:"Chapter 2",est:"Automatic",
  how:["Story mission <b>Breakfast Run (Check on Jason)</b> in Chapter 2."],links:[L.ppWalk]},
 {id:"break-the-bank",name:"Break the Bank",tier:"B",cat:"story",hidden:true,desc:"Complete The Cartel Heist.",when:"End of Chapter 3",est:"Automatic",
- how:["<b>The Cartel Heist</b> is the finale of Chapter 3, after a run of heist set-up missions (Sinfrontera National Bank, Security Expert, Heist Planning, Safe Word…)."],links:[L.ppWalk]},
+ how:["<b>The Cartel Heist</b> is the finale of Chapter 3, after a run of heist set-up missions (Sinfrontera National Bank, Security Expert, Heist Planning, Safe Word…)."],
+ warn:["Before the 8 Dec update (1.003.001), dying during The Cartel Heist could make the explosive bags vanish from the van. Update the game and save before the mission."],links:[L.ppWalk]},
 {id:"family-matters",name:"Family Matters",tier:"B",cat:"story",hidden:true,desc:"Complete Child's Play.",when:"Chapter 4",est:"Automatic",
  how:["Story mission <b>Child's Play (Rescue Rafa from Kidnappers)</b> in Chapter 4."],links:[L.ppWalk]},
 {id:"dwnfall",name:"DWNFALL",tier:"B",cat:"story",hidden:true,desc:"Complete Headliners.",when:"Chapter 4",est:"Automatic",
@@ -574,8 +580,8 @@ const TROPHIES = [
  tips:["Thrillbillies also opens the Mud Club's 8 races (Earn Cash, Not Kudos)."],loc:"Thrillbillies Mud Club, north Kelly County",links:[L.ppTrophy,L.ppSF]},
 {id:"strangers-freaks",name:"Strangers & Freaks",tier:"S",cat:"side",desc:"Complete 8 mission strands for strangers across the state of Leonida.",when:"Ch 1 → post-story",est:"8–12 h",
  how:["Only <b>certain</b> questlines count. PowerPyx confirms <b>10</b> that count, so you have 2 spare: <b>Dr. Merle, Freddie, Dodos Rising, Scarlet</b> (any chapter), <b>Kirk</b> (Ch 1), <b>Kyle, Alvan</b> (Ch 2), <b>Yago, Papa Audacity</b> (Ch 3), <b>Pilot Pete</b> (Ch 4, Jason only).","Finish every mission in a strand. The trophy counter goes up after the strand's last quest.","Use the Strangers & Freaks tracker in the <b>Trackers</b> tab."],
- warn:["<b>Race Against Yago</b> (Ch 3) is time-sensitive and can be missed, and it's part of Yago's counting strand. Do it as soon as it shows up.","These do <b>not</b> count: Shirley, Cal, Moses, Billy, Andy, Yasmani, Tyrone, Eddie Acosta, Shayna."],
- tips:["Kirk's Skunk Ape and Mr. Mangrove missions are <b>night only</b>.","Missions you can miss don't count toward trophies. Anything not marked missable is still available after the story."],links:[L.ppSF,L.ppTrophy]},
+ warn:["<b>Race Against Yago</b> (Ch 3) is timed and disappears if you wait. WeHunt reports that players who missed it still got Yago's final mission and the strand counted, but do it as soon as it shows up anyway.","Do <b>Alvan's</b> strand in Chapter 2. Before the 30 Nov update it could stall if you started it in Chapter 3.","These do <b>not</b> count: Shirley, Cal, Moses, Billy, Andy, Yasmani, Tyrone, Eddie Acosta, Shayna."],
+ tips:["Kirk's Skunk Ape and Mr. Mangrove missions are <b>night only</b>.","The trophy counter can lag behind (reported by WeHunt). Check the trophy list again before you redo anything.","Missions you can miss don't count toward trophies. Anything not marked missable is still available after the story."],links:[L.ppSF,L.ppTrophy]},
 {id:"supply-demand",name:"Supply & Demand",tier:"B",cat:"side",hidden:true,desc:"Complete the final mission for Randy.",when:"Ch 3 · after Clonin' Keys",est:"2–4 h",
  how:["Chapter 3 <b>Clonin' Keys, Makin' Gs (Steal the Zorrusso for Randy)</b> gives you the <b>Key Cloner</b> and starts Randy's questline.","<b>Randy's Wish List</b>: 16 high-end cars to steal and deliver to his garage (Map › Robberies › Randy's Wish List). Scan cars with WAiNK to see if they're on the list. Better condition pays more.","Then <b>Dale Mamba</b> (Declasse Mamba GT) → <b>Mansion Thrax</b> (Truffade Thrax) → <b>Delivery Day</b> (Meet Randy). The trophy pops on the last one."],
  tips:["Wish List cars pay about $35,000+ in perfect condition, which covers most of the $200,000 Vehicles Fenced for 100%."],links:[L.ppTrophy,L.psRandy]},
@@ -589,13 +595,13 @@ const TROPHIES = [
 /* ---------- ACTIVITIES ---------- */
 {id:"cunning-stunts",name:"Cunning Stunts",tier:"S",cat:"act",desc:"Complete 250 Stunts.",when:"Free roam",est:"10–15 h",
  how:["Do any <b>250 of 397</b> stunts: 130 Stunt Jumps, <b>202 Under the Bridges</b>, 40 Knife Flights, 25 Base Jumps. The 100% checklist needs <b>300</b>, so keep going.","Under the Bridges are the quickest. Mix in jumps on the way.","Track by region: Progress › Activities › Stunts (R3 on a category). Map › Exploration › Stunt Spots shows them."],
- tips:["One successful run counts. The extra challenges on stunt icons are optional."],links:[L.ppStunt,L.ppTrophy]},
+ tips:["One successful run counts. The extra challenges on stunt icons are optional.","Stunt jumps that didn't register were fixed in the 30 Nov update (1.003.000). Keep the game updated."],links:[L.ppStunt,L.ppTrophy]},
 {id:"master-of-none",name:"Master of None",tier:"B",cat:"act",desc:"Try each type of activity once.",when:"Ch 2+",est:"1–2 h (mostly natural)",
  how:["Try all <b>9</b>: Fishing · Hunting · Golf · Shooting Range · Pool · Basketball (score a hoop) · play a video game · win a race (car race, race challenge or Top Fun drone race) · perform a stunt."],
- tips:["Other trophies cover nearly all of these. Check it at the end."],links:[L.ppTrophy]},
+ tips:["Other trophies cover nearly all of these. Check it at the end.","Its counter is reported to lag, so give it a moment before redoing an activity."],links:[L.ppTrophy]},
 {id:"the-shootist",name:"The Shootist",tier:"S",cat:"act",desc:"Earn a gold medal in all Shooting Range challenges.",when:"Free roam",est:"3–5 h",
  how:["2 ranges, 12 courses, <b>42 golds</b>:","<b>Griffin Shooting Range</b> (NW Vice City): 6 courses × 3 tiers = 18 golds, scored on time. Play as <b>Lucia</b>, who is quicker.","<b>Rodgers Ranch & Shooting Range</b> (NE of Port Gellhorn): 6 courses × 4 tiers = 24 golds, scored on points. Shoot the body 1–2 times before the head to build the multiplier, and don't miss."],
- tips:["Buy the $5 <b>Waiver Pass</b> from the clerk at each range first. Renting a weapon ($10) is fine for every gold.","Use slow-motion focus on the small spinning targets in Hook and Loop."],links:[L.ppRange]},
+ tips:["Buy the $5 <b>Waiver Pass</b> from the clerk at each range first. Renting a weapon ($10) is fine for every gold.","Use slow-motion focus on the small spinning targets in Hook and Loop.","Targets that reappeared and ruined runs were fixed in the 30 Nov update (1.003.000)."],links:[L.ppRange]},
 {id:"top-fun",name:"Top Fun",tier:"B",cat:"act",desc:"Win a Top Fun Drone Race at every location.",when:"Free roam",est:"2–3 h",
  how:["Win one race at each of the <b>14 locations</b>. 100% needs all 42 (beat par on races 1–2 to unlock race 3, which you only have to finish).","Hold the left stick forward the whole time and avoid hitting things."],
  tips:["Taxi fast travel reaches every site except <b>Dalton Island</b>, which needs a boat or aircraft."],links:[L.ppDrone]},
@@ -604,22 +610,22 @@ const TROPHIES = [
  tips:["Races cost an entry fee and a rental fee, but winning pays more than that."],links:[L.ppRace]},
 {id:"stick-fiddler",name:"Stick Fiddler",tier:"B",cat:"act",desc:"Complete an arcade game.",when:"Ch 1, or Ch 3+",est:"30–90 min",
  how:["Play <b>one</b> game through to the end of its levels. The challenges are optional.","Options: <b>Tenebrae Lux</b>, <b>Street Trash III</b>, <b>Time Jackers Rewind</b> (on the TV at home from Chapter 1) or <b>Bang For Your Buck</b> (arcade machines)."],
- warn:["The home TV can't be used during Chapter 2. It works again from Chapter 3."],tips:["The 100% checklist only needs you to <b>start</b> all 4 games."],links:[L.ppTrophy]},
-{id:"personal-best",name:"Personal Best",tier:"B",cat:"act",hidden:true,desc:"A partnership with mass appeal.",when:"Ch 2 · after Coffee Break",est:"2–4 h (spread out)",conf:"single",
- how:["Get <b>max Strength</b> on <b>Jason and Lucia</b> at the same time.","Buy a gym membership (dumbbell icon, Map › Activities). Call your partner (hold D-pad Right, then Triangle) and work out together. PowerPyx says this gives both characters progress at once.","Check levels: Touchpad › Jason & Lucia › Strength. After the story you can also work out at home."],
- tips:["This goes well with the Fitness challenges (Gym Member, Balanced Workout, Strength Regime)."],links:[L.ppTrophy]},
+ warn:["The home TV can't be used during Chapter 2. It works again from Chapter 3."],tips:["The 100% checklist only needs you to <b>start</b> all 4 games.","A bug with the JoySystem console games was fixed in the 30 Nov update (1.003.000)."],links:[L.ppTrophy]},
+{id:"personal-best",name:"Personal Best",tier:"B",cat:"act",hidden:true,desc:"A partnership with mass appeal.",when:"Ch 2 · after Coffee Break",est:"2–4 h (spread out)",
+ how:["Get <b>Strength Level 4</b> (the max) on <b>Jason and Lucia</b> at the same time. Cardio doesn't matter.","Buy a gym membership (dumbbell icon, Map › Activities). Call your partner (hold D-pad Right, then Triangle) and work out together. That trains both characters at once.","Check levels: Touchpad › Jason & Lucia › Strength. After the story you can also work out at home."],
+ tips:["This goes well with the Fitness challenges (Gym Member, Balanced Workout, Strength Regime).","No deadline: it pops automatically once both bars are full, even after the story."],links:[L.ppTrophy,L.whTrophy]},
 {id:"one-last-thing",name:"One Last Thing",tier:"B",cat:"act",desc:"Complete 50 Challenges.",when:"From the start",est:"Mostly natural + 3–5 h",
  how:["Complete <b>50 of 80</b> challenges (8 categories × 10). 100% needs <b>70</b>.","Progress › Challenges. Finished ones show a check mark in the bottom right.","Leave it for late in the game, then do the easiest ones that remain. Full list in Trackers."],links:[L.ppChal]},
 
 /* ---------- COLLECT & EXPLORE ---------- */
-{id:"positive-mental-attitude",name:"Positive Mental Attitude",tier:"B",cat:"col",desc:"Meditate at every spot across Leonida.",when:"Ch 1 → Ch 2+",est:"2–3 h",conf:"conflict",
+{id:"positive-mental-attitude",name:"Positive Mental Attitude",tier:"B",cat:"col",desc:"Meditate at every spot across Leonida.",when:"Ch 1 → Ch 2+",est:"2–3 h",
  how:["There are <b>10 spots and 18 meditations</b>. Spots 2–9 each count <b>once for Jason and once for Lucia</b>. Spot 10, Ascent Mountain, only appears after all the others are done.","Meditation opens up properly after Chapter 2 <b>Coffee Break</b>, when you can switch between both characters.","Minigame: L2/R2 to breathe in and out and fill the meters. Move both sticks back to the sweet spot when focus slips. It only counts after the final <b>zen</b> animation."],
- warn:["<b>Do on time:</b> the morning after <b>Down to Earth (Meet Brian)</b> in Chapter 1, Lucia offers to teach you on the balcony at Jason's house. Accept. PowerPyx says it isn't needed, but Push Square says it must be done before the end of Chapter 1, so do it to be safe.","If you miss it, “Learn to Meditate Together” appears in Chapter 2. You have to do that one to unlock the other spots."],
- tips:["Do every spot with <b>both</b> characters. That covers every reading of the requirement, and each meditation also counts as an Optional Task."],
+ warn:["If you skip the Chapter 1 balcony lesson, <b>Learn to Meditate Together</b> appears in Chapter 2. You have to do that one to unlock the other spots."],
+ tips:["The Chapter 1 balcony lesson (the morning after <b>Down to Earth</b>) is <b>not needed</b>. PowerPyx, Push Square and WeHunt now agree. It takes 2 minutes and still adds to the meditation counter, so accept it anyway.","Do every spot with <b>both</b> characters. That covers every reading of the requirement, and each meditation also counts as an Optional Task."],
  loc:"See the Meditation tracker for all 10 spots",links:[L.ppMed,L.psMed]},
 {id:"dont-touch-my-deck",name:"Don't Touch My Deck",tier:"S",cat:"col",desc:"Complete 3 Collectible Card sets.",when:"From the start",est:"3–5 h",
  how:["Finish any <b>3 of 18</b> sets (480 cards in total). 100% needs <b>15</b> sets, so you'll get this along the way.","Cards are picked up in the world. Outdoors they're in <b>yellow phone boxes</b> and on <b>tool boxes</b>. Indoors they're on surfaces or stuck to walls.","Smallest sets: <b>Backyard Wrestling (12)</b> and <b>Delights Dancers (18)</b>. Most others have 24."],
- tips:["You can't buy cards, so the supply is limited. Sell duplicates at Pawn Shops for cash ($20–$1,000+). Selling doesn't remove them from your collection.","Colour variants (Bronze/Silver/Gold, Red/Blue/Purple) count as separate cards."],links:[L.ppCards,L.psCards]},
+ tips:["Some cards inside story locations can't be reached later (Victor Maravilla's is gone after Chapter 2). That's why you only need 15 of 18 sets. Grab cards when you see them.","You can't buy cards, so the supply is limited. Sell duplicates at Pawn Shops for cash ($20–$1,000+). Selling doesn't remove them from your collection.","Colour variants (Bronze/Silver/Gold, Red/Blue/Purple) count as separate cards."],links:[L.ppCards,L.psCards]},
 {id:"you-wainker",name:"You WAiNKer!",tier:"S",cat:"col",desc:"WAiNK It at 100 locations.",when:"From the start",est:"5–8 h",
  how:["Scan <b>100 of 108</b>: 31 Landmarks, 35 Curiosities, 23 Sculptures, 4 Peewees Billboards, 15 No Flusher Tags.","Hold D-pad <b>Up</b>, then <b>R1</b>, <b>on foot</b>. Scans from a vehicle don't count.","Track: Progress › Collections › WAiNK Locations."],links:[L.ppWaink]},
 {id:"whip-it-good",name:"Whip It Good",tier:"B",cat:"col",desc:"Discover 100 vehicles.",when:"From the start",est:"Natural",
@@ -640,6 +646,7 @@ const TROPHIES = [
  tips:["If you leave the first store before the police arrive, it may not count, so plan for a 4th."],loc:"Jewellery stores, north Vice City",links:[L.ppTrophy]},
 {id:"sneakthief",name:"Sneakthief",tier:"B",cat:"crime",desc:"Rob a jewelry store without being detected.",when:"Ch 3 · after Yasmani's Jewelry Jobs",est:"10–15 min",
  how:["Finish <b>Yasmani's Jewelry Jobs</b> (Ch 3) to get the <b>Snap Gun</b> for silent lockpicking.","Open the store's back door with the Snap Gun.","In the back room, read the note with the safe code, open the safe, <b>destroy the security footage</b> and <b>disable the alarm</b>, then leave. It pops shortly after."],
+ tips:["Before the 30 Nov update, destroying the alarm or CCTV sometimes didn't register. If it doesn't pop, check the game is updated and try another store."],
  loc:"Suggested: Richardson Jewelry & Diamonds, Vice City",links:[L.ppTrophy]},
 {id:"maximum-withdrawal",name:"Maximum Withdrawal",tier:"S",cat:"crime",desc:"Rob 5 Bank Vaults and escape.",when:"Ch 4 · after That's Where The Money Is…",est:"3–5 h",
  how:["Do Chapter 4 optional <b>That's Where The Money Is… (Wait at the Cafe)</b>. It marks itself on the map.","Follow an <b>armoured security van</b> until it stops at a bank. The guard carries cash into the vault and it opens briefly. Get in and loot it.","Your partner has to carry a bag (hold D-pad Right to hand it over). Each vault gives an instant <b>4-star</b> wanted level.","5 of the 8 large vaults for the trophy. 100% needs all 8."],
@@ -653,9 +660,10 @@ const TROPHIES = [
 {id:"lets-go-bowling",name:"Let's Go Bowling",tier:"B",cat:"crime",hidden:true,desc:"Follow-through at the Kolt & Associates' bowling alley.",when:"Ch 2 · Hit Kingpin Bowling",est:"20 min",
  how:["Chapter 2 optional <b>Hit Kingpin Bowling</b> marks Kingpin Bowling (a Kolts & Associates gang operation) in Port Gellhorn.","Take all 3 key valuables: the <b>Luxury Watch</b> (south-east office, gold icon), the <b>“Gutterball” Moreland 850</b> shotgun (north-east table, gold icon), and the <b>safe</b> in the north-east hallway office (code <b>0300</b>, or use sticky bombs).","Escape the police and it pops. You don't have to kill anyone."],
  tips:["Not missable: if you skip something, wait for the icon to respawn and come back."],loc:"Kingpin Bowling, Port Gellhorn",links:[L.ppTrophy,L.ppGang]},
-{id:"bad-luck",name:"Bad Luck, I Guess",tier:"B",cat:"crime",hidden:true,desc:"Second time's the charm.",when:"Ch 3 · after Credit Check",est:"20 min",conf:"single",
+{id:"bad-luck",name:"Bad Luck, I Guess",tier:"B",cat:"crime",hidden:true,desc:"Second time's the charm.",when:"Ch 3 · after Credit Check",est:"20 min",
  how:["After Chapter 3 <b>Credit Check (Meet Raul's Crew)</b>, which unlocks Payday Loans robberies and the Dye Pack Jammer.","Go alone as <b>Lucia</b> to the <b>Payday Loans in Little Cuba</b>, Vice City, and rob it again.","Take out security, break through the door and empty the 3 cash drawers.","Escape <b>on foot</b> until you're out of the search area. Escaping in a vehicle doesn't count."],
- loc:"Payday Loans, Little Cuba, Vice City",links:[L.ppTrophy,L.ppPayday]},
+ tips:["Push Square adds selling the marked bills to a fence afterwards. You'll do that anyway for Dime on the Dollar, so do both."],
+ loc:"Payday Loans, Little Cuba, Vice City",links:[L.ppTrophy,L.psTrophy,L.ppPayday]},
 {id:"dime-on-dollar",name:"Dime on the Dollar",tier:"B",cat:"crime",desc:"Earn $250,000 laundering Marked Bills through your contacts.",when:"Ch 3 · after Credit Check",est:"Natural",
  how:["Rob banks and Payday Loans after <b>Credit Check</b> (Dye Pack Jammer), then sell the marked bills to a <b>fence</b>.","Yasmani in Vice City pays the most. The total carries over between robberies."],
  tips:["One large vault can be worth up to $205,000. It matches the 100% item “$250,000 Marked Bills fenced”."],links:[L.ppTrophy,L.ppFence]},
@@ -680,28 +688,31 @@ const TROPHIES = [
  how:["Go to the <b>Ocean View Rooftop Bar</b> on Ocean Beach.","Buy an <b>Apple Martini</b> and drink it standing next to the bar."],loc:"Ocean View Rooftop Bar, Ocean Beach",links:[L.ppTrophy]},
 {id:"truth-out-there",name:"The Truth Is Out There",tier:"B",cat:"misc",hidden:true,desc:"What the hell just happened?",when:"Ch 2+ · night · solo",est:"30–90 min (random)",conf:"conflict",
  how:["The two guides describe different ways to start this. Try A, and if nothing spawns, try B.","<b>Method A (PowerPyx):</b> go alone to the road <b>north-west of Starlet Motel</b> (Kelly County) at night <b>after 2 AM</b>. If there's a blinking car at the roadside, follow the path into the woods to the UFO. If not, drive off and come back. Walk up to it and it drops a woman. Talk to her, offer help, and take her back to her car.","<b>Method B (Push Square):</b> from Chapter 2, find <b>Bud</b> at night. He shouts from the roof of his car in quiet spots around Port Gellhorn (for example a beach in south Kelly County around 8:30 pm). Talk to him. The same night, drive the quiet dirt roads in the <b>central Gellhorn woods</b> until the radio cuts out. Find an abandoned car pointing into the trees and follow the trail of clothes. Talk to the woman, then go back to the car."],
- warn:["Both guides say you must be <b>alone</b> and it must be <b>night</b>. The encounter is random."],links:[L.ppTrophy,L.psUfo]},
-{id:"ten-pin",name:"Ten Pin",tier:"B",cat:"misc",hidden:true,desc:"Bowl 'em over with a melee drive-by",when:"Free roam",est:"5–10 min",conf:"single",
- how:["On <b>any bike</b>, kick <b>10 pedestrians within 60 seconds</b> (melee from the bike).","Busy areas like Vice City or Ocean Beach work best."],links:[L.ppTrophy]},
+ warn:["Both guides say you must be <b>alone</b> and it must be <b>night</b>. The encounter is random."],
+ tips:["WeHunt (3 Dec) describes the same scene: random in Kelly County from Chapter 2, best after 2 AM, a roadside car with flickering lights and open doors, then a trail of clothes into the woods. Either character can do it."],links:[L.ppTrophy,L.psUfo,L.whTrophy]},
+{id:"ten-pin",name:"Ten Pin",tier:"B",cat:"misc",hidden:true,desc:"Bowl 'em over with a melee drive-by",when:"Free roam",est:"5–10 min",
+ how:["On <b>any motorbike</b>, kick <b>10 different pedestrians within 60 seconds</b> (Square while riding).","Time each kick. Don't mash: it drains stamina.","Busy areas like Ocean Beach work best."],links:[L.ppTrophy,L.psTrophy]},
 {id:"treat-yo-self",name:"Treat Yo Self",tier:"B",cat:"misc",desc:"Spend $100,000 across all shops.",when:"From the start",est:"Natural",
  how:["The total counts across all shop types. Guns, car mods and tattoos add up fastest.","Shops: 14 Mod Shops · 19 Pay 'n' Sprays · 24 Ammu-Nations · 67 Clothing · 17 Footwear · 18 Hair & Beauty · 11 Tattoo · 15 Electronics."],
  tips:["Goes well with the Shopping challenges (Serious Modder $125k, Heavily Armed $50k)."],links:[L.ppTrophy,L.ppMoney]},
 {id:"little-boxes",name:"Little Boxes",tier:"B",cat:"misc",desc:"Purchase all garage properties.",when:"Ch 2 · after Daily Driver",est:"Money: $160k",
  how:["After Chapter 2 <b>Daily Driver (Steal the Crawler for Moses)</b> you get the <b>Vice City Real Estate</b> phone app.","Buy all <b>8</b> garages you can purchase, <b>$160,000</b> in total. Story and reward garages don't count."],
- tips:["Buy them early. Every garage adds a parking spot, which helps with On the Spot."],links:[L.ppGarage]},
+ tips:["Buy them early. Every garage adds a parking spot, which helps with On the Spot."],
+ warn:["Reported issue (WeHunt, 3 Dec): for some players <b>Store n' Bolt</b> goes on sale late. If it's missing from the app, keep playing and check again."],links:[L.ppGarage]},
 {id:"on-the-spot",name:"On the Spot",tier:"B",cat:"misc",desc:"Register 10 vehicles to the Scooter Bros app.",when:"Ch 2 · after Moses",est:"30–60 min",
  how:["The Scooter Bros app is installed after Chapter 2 <b>Moses (Take A Vehicle to Moses)</b>.","Drive stolen vehicles to <b>Moses in Port Gellhorn</b>. In his garage, choose <b>Respray → Register</b>. Early on he only takes vehicles without a tracker.","From Chapter 3 you can also register cars that have a Standard Tracker at any Pay 'n' Spray."],
- tips:["Registering costs money, so use cheap cars and bikes. Buy garages first for the extra spots."],loc:"Moses' garage, Port Gellhorn",links:[L.ppTrophy]},
+ tips:["Registering costs money, so use cheap cars and bikes. Buy garages first for the extra spots.","The counter can stick or lag (reported). Check the trophy list before registering more."],loc:"Moses' garage, Port Gellhorn",links:[L.ppTrophy]},
 ];
 
 /* ---------- ROADMAP ---------- */
 const RULES = [
  ["Never use cheats on your main save","They unlock after the story and turn off trophies <b>and</b> saving."],
  ["Manual save at the start and end of every chapter","There's no mission replay. You get 15 manual slots plus 1 autosave."],
+ ["Keep the game updated","The 30 Nov (1.003.000) and 8 Dec (1.003.001) patches fixed stunts, shooting ranges, Sneakthief and several stuck missions. After an update, turn the console fully off and on again. Details in the Info tab."],
  ["Scan everything, all the time","WAiNK every new vehicle (hold Up, then R1) and study every new animal with binoculars (hold L1, zoom with Up, hold R1). That's 200 vehicles, 100 animals and 2 trophies for free."],
  ["Do purple optional missions when they appear","Missions with an <b>hourglass</b> icon are time-sensitive. 100% needs 100 optional tasks."],
  ["Turn on every notification","Settings › UI: progress, collectible and Criminal Profile popups make it much easier to keep track."],
- ["Pick up every card, flamingo and collectible you pass","Cards (15 sets), Cocaine Flamingos (100), magazines (30) and luxury watches all count towards 100%."],
+ ["Pick up every card, flamingo and collectible you pass","Cards (15 sets), Cocaine Flamingos (100), magazines (30) and luxury watches all count towards 100%. Some cards and books inside story locations can't be reached later, so grab them when you see them."],
 ];
 const CHAPTERS = [
  {n:"1",title:"Prologue & Chapter 1",meta:"Key Lento · Mariana County",
@@ -709,7 +720,8 @@ const CHAPTERS = [
   unlocks:["<b>Island Dreams</b> → Kenton's dive sites <em>(This Was No Boat Accident)</em>","<b>Feng Shui</b> → Cal's fishing challenge <em>(Baited My Tackle)</em>","Home TV arcade games <em>(Stick Fiddler)</em>","Kirk's Skunk Ape strand · Dr. Merle, Freddie, Dodos Rising, Scarlet (any chapter)"],
   tasks:[
    ["c1-save","Manual save at the start of Chapter 1",""],
-   ["c1-med","Accept Lucia's balcony meditation","Morning after <b>Down to Earth (Meet Brian)</b> at Jason's house","miss"],
+   ["c1-med","Accept Lucia's balcony meditation","Morning after <b>Down to Earth (Meet Brian)</b>. Not required (a make-up comes in Ch 2), but it's free","miss"],
+   ["c1-cash","Spend your Chapter 1 cash before Tourist Trap","Your money is wiped at that mission. Shop spending still counts toward Treat Yo Self"],
    ["c1-cal","Beat Cal's fishing challenge","Purple marker west of Key Lento (Parrotfish over 2 kg)"],
    ["c1-kenton","Start Kenton's dive sites","Green KR icon, Key Lento"],
    ["c1-arcade","Finish one arcade game on the home TV","Stick Fiddler. The TV is off-limits in Chapter 2"],
@@ -727,14 +739,14 @@ const CHAPTERS = [
    ["c2-gym","Buy a gym membership and start training together","Personal Best"],
    ["c2-garage","Buy garages as money allows","8 for $160,000"],
    ["c2-moses","Register cheap cars with Moses","On the Spot (10)"],
-   ["c2-sf","Kyle & Alvan strands","Strangers & Freaks"],
+   ["c2-sf","Kyle & Alvan strands","Strangers & Freaks. Do Alvan's now, not in Ch 3"],
    ["c2-end","Manual save at the end of Chapter 2",""]]},
  {n:"3",title:"Chapter 3",meta:"Vice City",
   pops:["tad-money","break-the-bank"],
   unlocks:["<b>Here, Kitty Kitty</b> → Tyrone's labs <em>(Jason)</em>","Andy calls Lucia → Cellerica questline <em>(Lucia)</em>","<b>Yasmani's Jewelry Jobs</b> → Snap Gun & jewellery stores","<b>Dealer's Choice</b> → Join a Street Race (Yago strand & Hit 'N Run races)","<b>Credit Check</b> → Bank Jobs, Payday Loans, Dye Pack Jammer","<b>Clonin' Keys, Makin' Gs</b> → Key Cloner & Randy's Wish List","Papa Audacity strand · Kenton returns"],
   tasks:[
    ["c3-save","Manual save at the start of Chapter 3",""],
-   ["c3-yago","Race Against Yago","Time-sensitive. Do it as soon as it appears","miss"],
+   ["c3-yago","Race Against Yago","Timed. Do it as soon as it appears","miss"],
    ["c3-sneak","Sneakthief","Richardson Jewelry & Diamonds: Snap Gun, footage, alarm"],
    ["c3-retail","Retail Therapy","3 jewellery stores in north Vice City with your partner"],
    ["c3-badluck","Bad Luck, I Guess","Little Cuba Payday Loans again, as Lucia, escape on foot","l"],
@@ -843,7 +855,7 @@ const STRANDS = [
  ["Kirk","Ch 1","Search for the Skunk Ape (night) · Search for Tree Effigies · Help Kirk Find Mr. Mangrove (night)"],
  ["Kyle","Ch 2","Check Out McKittrick Farm · Collect Chemicals for Kyle · Buddy? (Check on Kyle)"],
  ["Alvan","Ch 2","Gellhorn's Missing Tourists · Missing Person (Return to the Trophy Room)"],
- ["Yago","Ch 3","Join a Street Race · Bumper to Bumper (J) · <b style='color:var(--red)'>Race Against Yago (missable!)</b> · Brother to Brother (J)"],
+ ["Yago","Ch 3","Join a Street Race · Bumper to Bumper (J) · <b style='color:var(--red)'>Race Against Yago (timed, do it early)</b> · Brother to Brother (J)"],
  ["Papa Audacity","Ch 3","The Unknown Stuntman · Trial by Tire · Quit Your Job, Sell Your House · AudaCity Stunts · Catching a Whale · The Audacity"],
  ["Pilot Pete","Ch 4 · Jason","Passing the Torch · Backseat Pilot · Pete's Deliveries: Southpoint Airfield · Pete's Deliveries: Avery Allen & Co. · Deliver Packages"],
 ];
@@ -879,18 +891,26 @@ const CHALLENGES = {
  "Vehicle":[["Vehicle Discovery","Discover 6 vehicles"],["Wheelie","Wheelie for 0.25 miles"],["Winning Streak","Win 3 races with a muscle, sports & super car"],["Throttled","Over 100 mph for 2 min"],["Drawbridge Jump","100 ft+ over a drawbridge, 3 times"],["Top Speed","175 mph"],["Train Landing","Land a plane on a moving train"],["Oceanarium Jump","Skydive from 0.5 mi into the Oceanarium tank"],["Rally Winner","Win at Thrillbilly, Gellhorn & Boone in one day"],["Train Jump","Jump a motorcycle 75 ft+ onto a moving train, twice in 20 min"]],
 };
 const CONTROLS = [["WAiNK scan (vehicles, landmarks, tattoos)","Hold ↑ then R1"],["Study an animal","Binoculars: hold L1 · ↑ zoom · hold R1"],["Combat Focus (slow-mo)","L3 + R3 while aiming"],["Use Adrenaline","Hold L1, press △"],["Call your partner","Hold → then △"],["Hand a bag to your partner","Hold →"],["Phone","↑"],["Progress / trackers","Touchpad › Progress"]];
+const PATCHES = [
+ ["1.003.001 · 8 Dec 2026","Fixed <b>Fully Catered</b> appearing twice in the mission list and crashing on completion · fixed getting stuck in <b>Power Play</b> (photos / flipping the whiteboard) · fixed explosive bags vanishing in <b>The Cartel Heist</b> if you died · improved autosave reliability · removed the stash-bag money duplication glitch."],
+ ["1.003.000 · 30 Nov 2026 (TU 930.087.001)","100+ fixes, including progress blockers in every chapter, optional missions getting stuck, <b>stunt jumps not registering</b>, Progress menu entries not updating, alarm and CCTV destruction not counting (<b>Sneakthief</b>), reappearing targets at the ranges (<b>The Shootist</b>), JoySystem console games (<b>Stick Fiddler</b>) and Alvan West's strand stalling. Afterwards, turn the console fully off and on again."],
+ ["Reported, not fixed yet","No trophy is confirmed glitched. Players report that <b>Store n' Bolt</b> (Little Boxes) can go on sale late, and that the Strangers & Freaks, On the Spot and Master of None counters can lag. Check the trophy list again before redoing anything. Source: WeHunt, 3 Dec."],
+ ["Avoid “auto-platinum” saves","A forum post about a glitch that pops every trophy after Chapter 4 turned out to be a modded save being sold. Don't use downloaded or bought saves."],
+];
 const CONFLICTS = [
- ["Chapter 1 meditation","PowerPyx: not needed for the trophy. Push Square: “must be completed before the end of Chapter 1”. <b>Do it.</b> It takes 2 minutes."],
- ["Race Against Yago","Time-sensitive and missable, and it's mission 3 of Yago's <i>counting</i> strand. You have 2 spare strands, but <b>do it right away</b>."],
- ["The Truth Is Out There","PowerPyx: blinking car NW of Starlet Motel after 2 AM. Push Square: find Bud first, then an abandoned car in the central Gellhorn woods. The guide lists both methods."],
- ["Hidden-trophy methods","How to get Ten Pin, Personal Best, Actions Speak Louder and Bad Luck, I Guess comes from PowerPyx only for now. They're tagged <span class='mini single'>Single source</span>."],
- ["Race Challenge golds","Push Square's list says 30. PowerPyx says 10 of 13. 30 looks like a copy of Unique Races (30/40), so this guide uses 10/13."],
- ["Total time","PowerPyx: ~200 h. Push Square: 250+ h. Shown as 200–250 h."],
+ ["Chapter 1 meditation · resolved","Push Square used to say it was required. PowerPyx, Push Square and WeHunt now all say it isn't: a make-up session comes in Chapter 2. It's still worth the 2 minutes."],
+ ["Race Against Yago · mostly resolved","It's timed and disappears. WeHunt reports that players who missed it still got Yago's final mission and the strand counted. Push Square says timed missions don't count toward trophies. Do it when it appears anyway."],
+ ["The Truth Is Out There","PowerPyx: blinking car NW of Starlet Motel after 2 AM. Push Square: find Bud first, then an abandoned car in the central Gellhorn woods. WeHunt describes the same car-and-clothes-trail scene in Kelly County. The guide lists both methods."],
+ ["Hidden-trophy methods","Ten Pin, Personal Best and Bad Luck, I Guess now match across PowerPyx, Push Square and WeHunt. Only Actions Speak Louder still comes from one detailed source, so it keeps the <span class='mini single'>Single source</span> tag."],
+ ["Race Challenge golds","Push Square's list still says 30. PowerPyx, WeHunt and other guides say 10 of 13. There are only 13 race challenges, so 30 can't be right. This guide uses 10/13."],
+ ["Total time & difficulty","PowerPyx ~200 h, Push Square 200 h (it said 250+ at launch), WeHunt ~196 h. Difficulty: PowerPyx and WeHunt 4/10, Push Square 5/10."],
 ];
 const SOURCES = [
  ["PowerPyx — GTA 6 Trophy Guide & Roadmap","Main source for trophy methods, 100% checklist, trackers (18 Nov 2026)",PP+"gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"],
  ["PowerPyx — GTA 6 guide hub","Walkthrough, collectibles, maps",PP+"guide/gta-6-grand-theft-auto-vi/"],
- ["Push Square — GTA 6 guides","100% checklist, trophy guide, chapters, meditation, UFO (18–23 Nov 2026)",PS+"gta-6-guide"],
+ ["Push Square — GTA 6 guides","100% checklist, trophy guide (30 Nov 2026), chapters, meditation, UFO",PS+"gta-6-guide"],
+ ["WeHunt — GTA VI Trophy Guide & Platinum Roadmap","Cross-check of methods, missables, patch notes, known issues (verified 3 Dec 2026)",WH],
+ ["Vice — GTA 6 update 1.003.001 patch notes","8 Dec 2026 fixes","https://www.vice.com/en/article/gta-6-update-1-003-001-patch-notes/"],
  ["Fextralife GTA 6 Wiki — Trophy Guide","Full trophy list & tiers","https://gta6.wiki.fextralife.com/Trophy_and_Achievement_Guide"],
  ["Insider Gaming — Complete GTA 6 Trophy List","Hidden vs. visible trophies","https://insider-gaming.com/complete-gta-6-trophy-list-how-to-get-all-trophies-achievements/"],
  ["GameSpew — Full trophy list","Cross-check of names & descriptions","https://www.gamespew.com/2026/11/heres-the-full-trophy-achievement-list-for-grand-theft-auto-vi/"],
@@ -1107,6 +1127,7 @@ function renderLists(){
    ========================================================= */
 function renderInfo(){
   $("#controls").innerHTML=CONTROLS.map(c=>`<div class="ctrl"><span>${c[0]}</span><kbd>${c[1]}</kbd></div>`).join("")+`<div class="t-sub" style="margin-top:8px">PlayStation buttons shown. Xbox: L1/R1 = LB/RB, △ = Y, L3/R3 = LS/RS clicks.</div>`;
+  $("#patches").innerHTML=PATCHES.map(c=>`<div class="callout ${c[0].startsWith("Avoid")?"warn":"info"}"><b class="t">${c[0]}</b>${c[1]}</div>`).join("");
   $("#conflicts").innerHTML=CONFLICTS.map(c=>`<div class="callout info"><b class="t">${c[0]}</b>${c[1]}</div>`).join("");
   $("#sources").innerHTML=SOURCES.map(s=>`<div class="src"><a href="${s[2]}" target="_blank" rel="noopener">${esc(s[0])}</a><small>${esc(s[1])}</small></div>`).join("");
 }
